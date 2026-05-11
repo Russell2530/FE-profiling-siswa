@@ -82,6 +82,11 @@ function CustomDrawerContent(props: DrawerContentComponentProps) {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const fetchProfile = useCallback(async () => {
+    const token = await SecureStore.getItemAsync("userToken"); // tambah
+    console.log("Token di drawer:", token); // tambah
+
+    if (!token) return; // tambah - skip kalau belum login
+
     try {
       const response = await axiosClient.get("/profile");
       const payload = response?.data?.data ?? response?.data;
@@ -97,11 +102,13 @@ function CustomDrawerContent(props: DrawerContentComponentProps) {
   }, []);
 
   useEffect(() => {
-    fetchProfile();
-  }, [fetchProfile]);
-  useEffect(() => {
-    fetchProfile();
-  }, [fetchProfile, segmentKey]);
+  const tryFetch = async () => {
+    const token = await SecureStore.getItemAsync("userToken");
+    console.log("Token di drawer:", token);
+    if (token) fetchProfile();
+  };
+  tryFetch();
+}, [segmentKey]);
 
   const profileView = useMemo(() => {
     const pickString = (keys: string[], fallback: string) => {

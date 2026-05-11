@@ -18,6 +18,7 @@ import {
   PORTFOLIO_GRADES,
   createPortfolio,
 } from "../../lib/portfolio-api";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function CreatePortfolioScreen() {
   const router = useRouter();
@@ -129,123 +130,125 @@ export default function CreatePortfolioScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.topBar}>
-        <Pressable onPress={() => router.back()}>
-          <ArrowLeft color="#111" size={24} strokeWidth={2.7} />
-        </Pressable>
-        <Text style={styles.topBarTitle}>TAMBAH PORTOFOLIO</Text>
-      </View>
-
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.label}>JUDUL PROYEK</Text>
-        <TextInput
-          value={title}
-          onChangeText={setTitle}
-          style={styles.input}
-          placeholder="Masukkan judul proyek"
-          placeholderTextColor="#6E7178"
-        />
-
-        <Text style={styles.label}>KATEGORI</Text>
-        <View style={styles.pillWrap}>
-          {PORTFOLIO_CATEGORIES.map((item) => (
-            <Pressable
-              key={item}
-              style={[styles.pill, category === item && styles.pillActive]}
-              onPress={() => setCategory(item)}>
-              <Text style={[styles.pillText, category === item && styles.pillTextActive]}>
-                {item}
-              </Text>
-            </Pressable>
-          ))}
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#E0E0E0" }}>
+      <View style={styles.container}>
+        <View style={styles.topBar}>
+          <Pressable onPress={() => router.back()}>
+            <ArrowLeft color="#111" size={24} strokeWidth={2.7} />
+          </Pressable>
+          <Text style={styles.topBarTitle}>TAMBAH PORTOFOLIO</Text>
         </View>
 
-        <Text style={styles.label}>NILAI</Text>
-        <View style={styles.pillWrap}>
-          {PORTFOLIO_GRADES.map((item) => (
-            <Pressable
-              key={item}
-              style={[styles.pill, grade === item && styles.pillActive]}
-              onPress={() => setGrade(item)}>
-              <Text style={[styles.pillText, grade === item && styles.pillTextActive]}>{item}</Text>
-            </Pressable>
-          ))}
-        </View>
-
-        <Text style={styles.label}>JENIS PORTOFOLIO</Text>
-        <TextInput
-          value={projectType}
-          onChangeText={setProjectType}
-          style={styles.input}
-          placeholder="Contoh: Akademik / Magang / Pribadi"
-          placeholderTextColor="#6E7178"
-        />
-
-        <Text style={styles.label}>DESKRIPSI</Text>
-        <TextInput
-          value={description}
-          onChangeText={setDescription}
-          style={[styles.input, styles.textarea]}
-          placeholder="Jelaskan peran, proses, dan hasil proyek..."
-          placeholderTextColor="#6E7178"
-          multiline
-          textAlignVertical="top"
-        />
-
-        <Text style={styles.label}>TOOLS</Text>
-        <TextInput
-          value={tools}
-          onChangeText={setTools}
-          style={styles.input}
-          placeholder="Pisahkan dengan koma"
-          placeholderTextColor="#6E7178"
-        />
-
-        <Text style={styles.label}>TEKNOLOGI</Text>
-        <TextInput
-          value={technologies}
-          onChangeText={setTechnologies}
-          style={styles.input}
-          placeholder="Contoh: Laravel, React Native, MySQL"
-          placeholderTextColor="#6E7178"
-        />
-
-        <Text style={styles.label}>LINK GITHUB (opsional)</Text>
-        <TextInput
-          value={githubLink}
-          onChangeText={setGithubLink}
-          style={styles.input}
-          placeholder="https://github.com/..."
-          placeholderTextColor="#6E7178"
-        />
-
-        <Text style={styles.label}>THUMBNAIL</Text>
-        <Pressable style={styles.pickButton} onPress={pickImage}>
-          <Text style={styles.pickButtonText}>PILIH FOTO DARI GALERI</Text>
-        </Pressable>
-        {thumbnailName ? <Text style={styles.fileNameText}>{thumbnailName}</Text> : null}
-        {thumbnail ? (
-          <Image
-            source={{ uri: thumbnail }}
-            style={styles.previewImage}
-            resizeMode="cover"
+        <ScrollView contentContainerStyle={styles.content}>
+          <Text style={styles.label}>JUDUL PROYEK</Text>
+          <TextInput
+            value={title}
+            onChangeText={setTitle}
+            style={styles.input}
+            placeholder="Masukkan judul proyek"
+            placeholderTextColor="#6E7178"
           />
-        ) : null}
 
-        <Pressable
-          style={[
-            styles.submitButton,
-            (!canSubmit || isSubmitting) && styles.submitButtonDisabled,
-          ]}
-          onPress={handleSubmit}>
-          <Save color="#111" size={16} strokeWidth={2.5} />
-          <Text style={styles.submitButtonText}>
-            {isSubmitting ? "MENYIMPAN..." : "SIMPAN PORTOFOLIO"}
-          </Text>
-        </Pressable>
-      </ScrollView>
-    </View>
+          <Text style={styles.label}>KATEGORI</Text>
+          <View style={styles.pillWrap}>
+            {PORTFOLIO_CATEGORIES.map((item) => (
+              <Pressable
+                key={item}
+                style={[styles.pill, category === item && styles.pillActive]}
+                onPress={() => setCategory(item)}>
+                <Text style={[styles.pillText, category === item && styles.pillTextActive]}>
+                  {item}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+
+          <Text style={styles.label}>NILAI</Text>
+          <View style={styles.pillWrap}>
+            {PORTFOLIO_GRADES.map((item) => (
+              <Pressable
+                key={item}
+                style={[styles.pill, grade === item && styles.pillActive]}
+                onPress={() => setGrade(item)}>
+                <Text style={[styles.pillText, grade === item && styles.pillTextActive]}>{item}</Text>
+              </Pressable>
+            ))}
+          </View>
+
+          <Text style={styles.label}>JENIS PORTOFOLIO</Text>
+          <TextInput
+            value={projectType}
+            onChangeText={setProjectType}
+            style={styles.input}
+            placeholder="Contoh: Akademik / Magang / Pribadi"
+            placeholderTextColor="#6E7178"
+          />
+
+          <Text style={styles.label}>DESKRIPSI</Text>
+          <TextInput
+            value={description}
+            onChangeText={setDescription}
+            style={[styles.input, styles.textarea]}
+            placeholder="Jelaskan peran, proses, dan hasil proyek..."
+            placeholderTextColor="#6E7178"
+            multiline
+            textAlignVertical="top"
+          />
+
+          <Text style={styles.label}>TOOLS</Text>
+          <TextInput
+            value={tools}
+            onChangeText={setTools}
+            style={styles.input}
+            placeholder="Pisahkan dengan koma"
+            placeholderTextColor="#6E7178"
+          />
+
+          <Text style={styles.label}>TEKNOLOGI</Text>
+          <TextInput
+            value={technologies}
+            onChangeText={setTechnologies}
+            style={styles.input}
+            placeholder="Contoh: Laravel, React Native, MySQL"
+            placeholderTextColor="#6E7178"
+          />
+
+          <Text style={styles.label}>LINK GITHUB (opsional)</Text>
+          <TextInput
+            value={githubLink}
+            onChangeText={setGithubLink}
+            style={styles.input}
+            placeholder="https://github.com/..."
+            placeholderTextColor="#6E7178"
+          />
+
+          <Text style={styles.label}>THUMBNAIL</Text>
+          <Pressable style={styles.pickButton} onPress={pickImage}>
+            <Text style={styles.pickButtonText}>PILIH FOTO DARI GALERI</Text>
+          </Pressable>
+          {thumbnailName ? <Text style={styles.fileNameText}>{thumbnailName}</Text> : null}
+          {thumbnail ? (
+            <Image
+              source={{ uri: thumbnail }}
+              style={styles.previewImage}
+              resizeMode="cover"
+            />
+          ) : null}
+
+          <Pressable
+            style={[
+              styles.submitButton,
+              (!canSubmit || isSubmitting) && styles.submitButtonDisabled,
+            ]}
+            onPress={handleSubmit}>
+            <Save color="#111" size={16} strokeWidth={2.5} />
+            <Text style={styles.submitButtonText}>
+              {isSubmitting ? "MENYIMPAN..." : "SIMPAN PORTOFOLIO"}
+            </Text>
+          </Pressable>
+        </ScrollView>
+      </View>
+    </SafeAreaView>
   );
 }
 

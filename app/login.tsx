@@ -29,8 +29,11 @@ export default function LoginPage() {
       const response = await axiosClient.post("/login", { email, password });
 
       if (response.status === 200) {
+        console.log("Token dari backend:", response.data.token);
         await SecureStore.deleteItemAsync("userToken");
         await SecureStore.setItemAsync("userToken", response.data.token);
+        const cek = await SecureStore.getItemAsync("userToken"); // tambah
+        console.log("Token tersimpan:", cek); // tambah
         router.replace("/(tabs)");
       }
     } catch (error: any) {

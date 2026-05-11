@@ -15,6 +15,7 @@ import {
   fetchPortfolios,
   type PortfolioViewItem,
 } from "../../lib/portfolio-api";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function PortfolioScreen() {
   const navigation = useNavigation();
@@ -46,76 +47,78 @@ export default function PortfolioScreen() {
   );
 
   return (
-    <View style={styles.container}>
-      <View style={styles.topBar}>
-        <Pressable
-          onPress={() => navigation.dispatch(DrawerActions.openDrawer())}>
-          <Menu color="#FF7B46" size={22} strokeWidth={2.7} />
-        </Pressable>
-        <View style={styles.brandBox}>
-          <Text style={styles.brandText}>PORTFOLIO_SYSTEM</Text>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#DBDBDB" }}>
+      <View style={styles.container}>
+        <View style={styles.topBar}>
+          <Pressable
+            onPress={() => navigation.dispatch(DrawerActions.openDrawer())}>
+            <Menu color="#FF7B46" size={22} strokeWidth={2.7} />
+          </Pressable>
+          <View style={styles.brandBox}>
+            <Text style={styles.brandText}>PORTFOLIO_SYSTEM</Text>
+          </View>
+          <View style={styles.avatarMini} />
         </View>
-        <View style={styles.avatarMini} />
-      </View>
 
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.titleRow}>
-          <Text style={styles.pageTitle}>PORTFOLIO</Text>
-        </View>
-        {loading ? (
-          <View style={styles.centerBox}>
-            <ActivityIndicator size="large" color="#FF7B46" />
+        <ScrollView contentContainerStyle={styles.content}>
+          <View style={styles.titleRow}>
+            <Text style={styles.pageTitle}>PORTFOLIO</Text>
           </View>
-        ) : null}
-        {!loading && errorMessage ? (
-          <View style={styles.errorBox}>
-            <Text style={styles.errorText}>{errorMessage}</Text>
-            <Pressable style={styles.retryButton} onPress={loadPortfolios}>
-              <Text style={styles.retryText}>COBA LAGI</Text>
-            </Pressable>
-          </View>
-        ) : null}
-        {!loading && !errorMessage && portfolios.length === 0 ? (
-          <View style={styles.emptyBox}>
-            <Text style={styles.emptyText}>Belum ada portofolio.</Text>
-          </View>
-        ) : null}
-        {portfolios.map((item) => (
-          <View key={item.id} style={styles.cardOuter}>
-            <View style={styles.card}>
-              <Image
-                source={{ uri: item.thumbnail }}
-                style={styles.cardImage}
-              />
-              <View style={styles.gradeTag}>
-                <Text style={styles.gradeTagText}>{item.grade} GRADED</Text>
-              </View>
-              <Text style={styles.cardTitle}>{item.title.toUpperCase()}</Text>
-              <View style={styles.metaRow}>
-                <Text style={styles.dateText}>{item.createdDate}</Text>
-                <View style={styles.categoryBadge}>
-                  <Text style={styles.categoryBadgeText}>
-                    {item.category.toUpperCase()}
-                  </Text>
-                </View>
-              </View>
-              <Pressable
-                style={styles.viewButton}
-                onPress={() => router.push(`/portfolio/${item.id}` as never)}>
-                <Eye color="#333" size={16} strokeWidth={2.2} />
-                <Text style={styles.viewButtonText}>VIEW PROJECT</Text>
+          {loading ? (
+            <View style={styles.centerBox}>
+              <ActivityIndicator size="large" color="#FF7B46" />
+            </View>
+          ) : null}
+          {!loading && errorMessage ? (
+            <View style={styles.errorBox}>
+              <Text style={styles.errorText}>{errorMessage}</Text>
+              <Pressable style={styles.retryButton} onPress={loadPortfolios}>
+                <Text style={styles.retryText}>COBA LAGI</Text>
               </Pressable>
             </View>
-          </View>
-        ))}
-      </ScrollView>
+          ) : null}
+          {!loading && !errorMessage && portfolios.length === 0 ? (
+            <View style={styles.emptyBox}>
+              <Text style={styles.emptyText}>Belum ada portofolio.</Text>
+            </View>
+          ) : null}
+          {portfolios.map((item) => (
+            <View key={item.id} style={styles.cardOuter}>
+              <View style={styles.card}>
+                <Image
+                  source={{ uri: item.thumbnail }}
+                  style={styles.cardImage}
+                />
+                <View style={styles.gradeTag}>
+                  <Text style={styles.gradeTagText}>{item.grade} GRADED</Text>
+                </View>
+                <Text style={styles.cardTitle}>{item.title.toUpperCase()}</Text>
+                <View style={styles.metaRow}>
+                  <Text style={styles.dateText}>{item.createdDate}</Text>
+                  <View style={styles.categoryBadge}>
+                    <Text style={styles.categoryBadgeText}>
+                      {item.category.toUpperCase()}
+                    </Text>
+                  </View>
+                </View>
+                <Pressable
+                  style={styles.viewButton}
+                  onPress={() => router.push(`/portfolio/${item.id}` as never)}>
+                  <Eye color="#333" size={16} strokeWidth={2.2} />
+                  <Text style={styles.viewButtonText}>VIEW PROJECT</Text>
+                </Pressable>
+              </View>
+            </View>
+          ))}
+        </ScrollView>
 
-      <Pressable
-        style={styles.fab}
-        onPress={() => router.push("/portfolio/create" as never)}>
-        <Plus color="#000" size={34} strokeWidth={3.1} />
-      </Pressable>
-    </View>
+        <Pressable
+          style={styles.fab}
+          onPress={() => router.push("/portfolio/create" as never)}>
+          <Plus color="#000" size={34} strokeWidth={3.1} />
+        </Pressable>
+      </View>
+    </SafeAreaView>
   );
 }
 
@@ -298,7 +301,7 @@ const styles = StyleSheet.create({
   fab: {
     position: "absolute",
     right: 16,
-    bottom: 40,
+    bottom: 10,
     width: 56,
     height: 56,
     borderWidth: 3,
